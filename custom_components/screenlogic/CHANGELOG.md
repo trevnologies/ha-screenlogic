@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.2 - 2026-12-09
+
+Keeps the integration in sync with upstream Home Assistant core. No change in
+behavior.
+
+### Fixed
+- Home Assistant no longer logs deprecation warnings at startup ("provides the
+  deprecated current_temperature / target_temperature / temperature_unit ...
+  please report it to the custom integration author"). The pool and spa heaters
+  now use the `native_*` temperature properties, as upstream already does. The
+  old properties stop working in Home Assistant 2027.11.
+
+### Ported from upstream (#49)
+- home-assistant/core#196089: the heater setpoint is read with the
+  `ClimateServiceArgument.TEMPERATURE` enum instead of the `ATTR_TEMPERATURE`
+  constant. Same key, no change in behavior.
+
 ## 1.3.1 - 2026-11-23
 
 Keeps the integration in sync with upstream Home Assistant core. No change in
