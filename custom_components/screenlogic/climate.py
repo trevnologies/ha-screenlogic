@@ -15,10 +15,11 @@ from homeassistant.components.climate import (
     ClimateEntity,
     ClimateEntityDescription,
     ClimateEntityFeature,
+    ClimateServiceArgument,
     HVACAction,
     HVACMode,
 )
-from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
+from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -103,18 +104,18 @@ class ScreenLogicClimate(ScreenLogicPushEntity, ClimateEntity, RestoreEntity):
         self._last_preset = None
 
     @property
-    def current_temperature(self) -> float:
+    def native_current_temperature(self) -> float:
         """Return water temperature."""
         return self.entity_data[VALUE.LAST_TEMPERATURE][ATTR.VALUE]
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Target temperature."""
         return self.entity_data[VALUE.HEAT_SETPOINT][ATTR.VALUE]
 
     @property
-    def temperature_unit(self) -> str:
-        """Return the unit of measurement."""
+    def native_temperature_unit(self) -> str:
+        """Return the native unit of measurement."""
         if self.gateway.temperature_unit == UNIT.CELSIUS:
             return UnitOfTemperature.CELSIUS
         return UnitOfTemperature.FAHRENHEIT
@@ -144,8 +145,8 @@ class ScreenLogicClimate(ScreenLogicPushEntity, ClimateEntity, RestoreEntity):
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Change the setpoint of the heater."""
-        if (temperature := kwargs.get(ATTR_TEMPERATURE)) is None:
-            raise ValueError(f"Expected attribute {ATTR_TEMPERATURE}")
+        if (temperature := kwargs.get(ClimateServiceArgument.TEMPERATURE)) is None:
+            raise ValueError(f"Expected attribute {ClimateServiceArgument.TEMPERATURE}")
 
         try:
             await self.gateway.async_set_heat_temp(
