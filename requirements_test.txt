@@ -1,5 +1,5 @@
 # Test dependencies for the ScreenLogic integration. pytest-homeassistant is
 # published by Home Assistant core and pins the matching homeassistant release;
 # Dependabot bumps it weekly.
-pytest-homeassistant==2026.11.3
+pytest-homeassistant==2026.12.0
 screenlogicpy==0.10.2
