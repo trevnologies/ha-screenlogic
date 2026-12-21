@@ -3,3 +3,6 @@
 # Dependabot bumps it weekly.
 pytest-homeassistant==2026.12.2
 screenlogicpy==0.10.2
+# habluetooth 10.x removed util.recover_adapter, which pytest-homeassistant's
+# mock_bluetooth_adapters fixture still patches. Drop once that's fixed upstream.
+habluetooth<10
