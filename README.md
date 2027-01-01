@@ -1,6 +1,5 @@
 # Pentair ScreenLogic (w/ Remote Support)
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/trevnologies/ha-screenlogic/actions/workflows/validate.yml/badge.svg)](https://github.com/trevnologies/ha-screenlogic/actions/workflows/validate.yml)
 [![CodeQL](https://github.com/trevnologies/ha-screenlogic/actions/workflows/codeql.yml/badge.svg)](https://github.com/trevnologies/ha-screenlogic/actions/workflows/codeql.yml)
 
@@ -57,26 +56,28 @@ closes:
 
 ## Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trevnologies&repository=ha-screenlogic&category=integration)
+[![Open your Home Assistant instance and open this repository in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trevnologies&repository=ha-screenlogic&category=integration)
 
-1. Click the badge above — opens your HA instance directly to the "add
-   custom repository" dialog with this repo pre-filled (requires
+1. Click the badge above. It opens your Home Assistant instance directly to
+   this repository in the Marketplace (requires
    [My Home Assistant](https://www.home-assistant.io/integrations/my/),
    on by default for most setups)
-2. Confirm, then find "Pentair ScreenLogic (w/ Remote Support)" in HACS and
-   install
+2. Install **Pentair ScreenLogic (w/ Remote Support)**
 3. Restart Home Assistant
 
 Or manually:
 
-1. HACS → Integrations → ⋮ (top right) → Custom repositories
-2. Repository: `https://github.com/trevnologies/ha-screenlogic`, Category: Integration
-3. Search for "Pentair ScreenLogic (w/ Remote Support)" and install
+1. **Settings → Marketplace → Add from link**
+2. Repository: `https://github.com/trevnologies/ha-screenlogic`, Type: **Integration**
+3. Install **Pentair ScreenLogic (w/ Remote Support)**
 4. Restart Home Assistant
 
-### Manual (no HACS)
+Because it replaces core's built-in ScreenLogic integration, the Marketplace
+asks you to confirm an extra time before installing.
+
+### Manual
 
 Copy `custom_components/screenlogic/` into your Home Assistant
 `config/custom_components/` directory and restart.
